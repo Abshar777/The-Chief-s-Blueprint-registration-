@@ -185,7 +185,7 @@ const readJson = async (res: Response) => {
 };
 
 // Deployed Chief's Blueprint Registration Apps Script (web app)
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQ3EVCzu50svB52TKUW_pn3bqvFLFmFwgPfvQy3hsQzrwMdB8m7loVy2h9ZxvtW2QZfg/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyo0McndpSkfnDe5RwSsRoPnoCU5QjvfcF_T6fqBkcdeDX4jcLnRjOAIftyZtKf607U/exec";
 
 const Index = () => {
   // Saved progress may come from an older version of the form (more questions, a rewards
