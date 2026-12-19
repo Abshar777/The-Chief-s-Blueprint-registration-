@@ -66,9 +66,30 @@ const questions: Question[] = [
     options: ["DELTA FLOW DYNAMICS (DFD)", "DELTA WAVE THEORY (DWT)", "MSNR", "DSLP", "DSLP PRO", "DQMP", "DGMP"],
   },
   {
+    id: "heardOfConcepts",
+    type: "select",
+    title: "6. Have you heard about ICT Concepts and Gann Astro Concepts?",
+    required: true,
+    options: YES_NO,
+  },
+  {
+    id: "usingConcepts",
+    type: "select",
+    title: "7. If Yes, are you trading using those concepts?",
+    required: true,
+    options: YES_NO,
+  },
+  {
+    id: "tradedIndexes",
+    type: "select",
+    title: "8. Have you traded in Indexes like US100, US500, US30?",
+    required: true,
+    options: YES_NO,
+  },
+  {
     id: "tradingDuration",
     type: "text",
-    title: "6. How long have you been into Trading?",
+    title: "9. How long have you been into Trading?",
     subtitle: "Short answer.",
     required: true,
     placeholder: "e.g. 8 months, 2 years",
@@ -76,7 +97,7 @@ const questions: Question[] = [
   {
     id: "expectations",
     type: "textarea",
-    title: "7. What are you expecting from this 6-month journey?",
+    title: "10. What are you expecting from this 6-month journey?",
     subtitle: "Briefly share what you want to learn, improve, or achieve.",
     required: true,
     placeholder: "What do you want to learn, improve, or achieve?",
@@ -86,7 +107,7 @@ const questions: Question[] = [
   {
     id: "keptJournal",
     type: "select",
-    title: "8. Have you ever maintained or followed a Trading Journal?",
+    title: "11. Have you ever maintained or followed a Trading Journal?",
     required: true,
     options: YES_NO,
   },
@@ -95,14 +116,14 @@ const questions: Question[] = [
   {
     id: "readyToBuild",
     type: "select",
-    title: "9. Are you ready to move beyond just learning Trading and start building yourself as a disciplined Trader?",
+    title: "12. Are you ready to move beyond just learning Trading and start building yourself as a disciplined Trader?",
     required: true,
     options: YES_NO,
   },
   {
     id: "seriousness",
     type: "text",
-    title: "10. How serious are you about transforming your Trading over the next 6 months?",
+    title: "13. How serious are you about transforming your Trading over the next 6 months?",
     subtitle: "Short answer.",
     required: true,
     placeholder: "Be honest — how serious are you?",
@@ -110,7 +131,7 @@ const questions: Question[] = [
   {
     id: "oneThingToChange",
     type: "text",
-    title: "11. What is ONE thing you are willing to change about yourself to become a better Trader?",
+    title: "14. What is ONE thing you are willing to change about yourself to become a better Trader?",
     subtitle: "Short answer.",
     required: true,
     placeholder: "The one thing you will change",
@@ -118,7 +139,7 @@ const questions: Question[] = [
   {
     id: "takeResponsibility",
     type: "select",
-    title: "12. If you are given the right knowledge, structure, and guidance — are you ready to take complete responsibility for your execution?",
+    title: "15. If you are given the right knowledge, structure, and guidance — are you ready to take complete responsibility for your execution?",
     required: true,
     options: YES_NO,
   },
@@ -127,12 +148,16 @@ const questions: Question[] = [
   {
     id: "sixMonthsFromNow",
     type: "textarea",
-    title: "13. Six months from now, what do you want to be able to say about yourself as a Trader?",
+    title: "16. Six months from now, what do you want to be able to say about yourself as a Trader?",
     subtitle: "Write it in one powerful sentence.",
     required: true,
     placeholder: "Six months from now, I am a trader who…",
   },
 ];
+
+/** "Are you trading using those concepts?" only applies to people who have heard of them. */
+const isSkipped = (q: Question, answers: Record<string, any>) =>
+  q.id === "usingConcepts" && answers.heardOfConcepts !== "Yes";
 
 type Step = "welcome" | "questions" | "complete";
 
@@ -211,9 +236,12 @@ const Index = () => {
     const ans = answers[q.id];
     if (q.required && (!ans || ans?.trim?.() === "")) return;
 
-    if (currentQuestionIndex < questions.length - 1) {
+    let next = currentQuestionIndex + 1;
+    while (next < questions.length && isSkipped(questions[next], answers)) next++;
+
+    if (next < questions.length) {
       setDirection("left");
-      setCurrentQuestionIndex(i => i + 1);
+      setCurrentQuestionIndex(next);
     } else {
       // Last question → submit
       handleSubmit();
@@ -221,10 +249,13 @@ const Index = () => {
   };
 
   const handlePrevious = () => {
-    if (currentQuestionIndex > 0) {
+    let prev = currentQuestionIndex - 1;
+    while (prev >= 0 && isSkipped(questions[prev], answers)) prev--;
+
+    if (prev >= 0) {
       navigatedBackRef.current = true;
       setDirection("right");
-      setCurrentQuestionIndex(i => i - 1);
+      setCurrentQuestionIndex(prev);
     }
   };
 
@@ -254,6 +285,9 @@ const Index = () => {
         phone:                  answers.phone                  || "",
         occupation:             answers.occupation             || "",
         currentCourse:          answers.currentCourse          || "",
+        heardOfConcepts:        answers.heardOfConcepts        || "",
+        usingConcepts:          (answers.heardOfConcepts === "Yes" && answers.usingConcepts) || "",
+        tradedIndexes:          answers.tradedIndexes          || "",
         tradingDuration:        answers.tradingDuration        || "",
         expectations:           answers.expectations           || "",
         keptJournal:            answers.keptJournal            || "",

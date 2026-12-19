@@ -89,7 +89,7 @@ export function FormWelcome({ onStart }: FormWelcomeProps) {
           <div className="mt-8 flex flex-wrap justify-center md:justify-start gap-5 text-xs text-white/40 form-fade-in">
             {[
               ["⏱", "~5 minutes"],
-              ["📋", "13 questions"],
+              ["📋", "16 questions"],
               ["🔒", "Secure & private"],
             ].map(([icon, label]) => (
               <span key={label} className="flex items-center gap-1.5">{icon} {label}</span>

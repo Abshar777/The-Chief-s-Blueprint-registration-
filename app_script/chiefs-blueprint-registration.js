@@ -14,6 +14,13 @@
  *   K  Will Attend Consistently  L  Kept Trading Journal     M  Ready to Build as Disciplined Trader
  *   N  Seriousness               O  One Thing to Change      P  Takes Responsibility for Execution
  *   Q  Six Months From Now
+ *   R  Heard of ICT & Gann Astro Concepts   S  Trading Using Those Concepts
+ *   T  Traded Indexes (US100/US500/US30)
+ *
+ * Columns G, J and K belong to questions removed from the form — they stay in place
+ * (blank for new rows) so existing rows keep their positions.
+ * If the tab already exists, add the R–T header cells by hand: headers are only written
+ * when the tab is first created.
  *
  * Reliability:
  *   - Each submission carries a `submissionId`. The result is cached for 6 h so the form
@@ -46,6 +53,9 @@ const HEADERS    = [
   "One Thing to Change",
   "Takes Responsibility for Execution",
   "Six Months From Now",
+  "Heard of ICT & Gann Astro Concepts",
+  "Trading Using Those Concepts",
+  "Traded Indexes (US100/US500/US30)",
 ];
 
 const CACHE_TTL_SECONDS = 21600; // 6 hours (max allowed)
@@ -120,6 +130,9 @@ function doPost(e) {
         data.oneThingToChange       || "",
         data.takeResponsibility     || "",
         data.sixMonthsFromNow       || "",
+        data.heardOfConcepts        || "",
+        data.usingConcepts          || "",
+        data.tradedIndexes          || "",
       ]);
     } finally {
       lock.releaseLock();
