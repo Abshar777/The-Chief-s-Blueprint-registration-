@@ -97,7 +97,7 @@ export function FormComplete({ onRegisterAnother, sections }: Props) {
             >
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-7 px-1">
                 Your registration has been received. Our team will reach out to you with the
-                next steps before the journey begins on <span className="font-bold text-slate-800">16th September</span>.
+                next steps before the journey begins.
               </p>
             </motion.div>
 
@@ -105,12 +105,11 @@ export function FormComplete({ onRegisterAnother, sections }: Props) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.44, duration: 0.35 }}
-              className="grid grid-cols-3 gap-3 mb-8"
+              className="grid grid-cols-2 gap-3 mb-8"
             >
               {[
                 { icon: "✅", label: "Registered", sub: "Successfully"    },
                 { icon: "📞", label: "Our Team",   sub: "Will reach out"  },
-                { icon: "🗓", label: "16th Sep",   sub: "Journey begins"  },
               ].map(({ icon, label, sub }) => (
                 <div key={label} className="bg-primary/5 rounded-xl p-3 text-center">
                   <div className="text-2xl mb-1">{icon}</div>
