@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { FormWelcome } from "@/components/FormWelcome";
 import { FormQuestionWithValidation } from "@/components/FormQuestionWithValidation";
-import { FormRewards } from "@/components/FormRewards";
 import { FormComplete } from "@/components/FormComplete";
 import { SECTIONS } from "@/lib/sections";
 import { useToast } from "@/hooks/use-toast";
@@ -64,19 +63,12 @@ const questions: Question[] = [
     type: "select",
     title: "5. Which course are you currently enrolled in at Delta?",
     required: true,
-    options: ["Basics (MBT)", "Intermediate (DWT)", "DSLP", "DQMP", "DGMP"],
-  },
-  {
-    id: "readyForJourney",
-    type: "select",
-    title: "6. Are you ready for a 6-month journey?",
-    required: true,
-    options: YES_NO,
+    options: ["DELTA FLOW DYNAMICS (DFD)", "DELTA WAVE THEORY (DWT)", "MSNR", "DSLP", "DSLP PRO", "DQMP", "DGMP"],
   },
   {
     id: "tradingDuration",
     type: "text",
-    title: "7. How long have you been into Trading?",
+    title: "6. How long have you been into Trading?",
     subtitle: "Short answer.",
     required: true,
     placeholder: "e.g. 8 months, 2 years",
@@ -84,7 +76,7 @@ const questions: Question[] = [
   {
     id: "expectations",
     type: "textarea",
-    title: "8. What are you expecting from this 6-month journey?",
+    title: "7. What are you expecting from this 6-month journey?",
     subtitle: "Briefly share what you want to learn, improve, or achieve.",
     required: true,
     placeholder: "What do you want to learn, improve, or achieve?",
@@ -92,23 +84,9 @@ const questions: Question[] = [
 
   /* ── Commitment & Consistency ─────────────────────────────────── */
   {
-    id: "sessionPreference",
-    type: "select",
-    title: "9. Which session are you most comfortable attending?",
-    required: true,
-    options: ["Morning", "Evening"],
-  },
-  {
-    id: "willAttendConsistently",
-    type: "select",
-    title: "10. Will you consistently join the sessions throughout the 6-month journey?",
-    required: true,
-    options: YES_NO,
-  },
-  {
     id: "keptJournal",
     type: "select",
-    title: "11. Have you ever maintained or followed a Trading Journal?",
+    title: "8. Have you ever maintained or followed a Trading Journal?",
     required: true,
     options: YES_NO,
   },
@@ -117,14 +95,14 @@ const questions: Question[] = [
   {
     id: "readyToBuild",
     type: "select",
-    title: "12. Are you ready to move beyond just learning Trading and start building yourself as a disciplined Trader?",
+    title: "9. Are you ready to move beyond just learning Trading and start building yourself as a disciplined Trader?",
     required: true,
     options: YES_NO,
   },
   {
     id: "seriousness",
     type: "text",
-    title: "13. How serious are you about transforming your Trading over the next 6 months?",
+    title: "10. How serious are you about transforming your Trading over the next 6 months?",
     subtitle: "Short answer.",
     required: true,
     placeholder: "Be honest — how serious are you?",
@@ -132,7 +110,7 @@ const questions: Question[] = [
   {
     id: "oneThingToChange",
     type: "text",
-    title: "14. What is ONE thing you are willing to change about yourself to become a better Trader?",
+    title: "11. What is ONE thing you are willing to change about yourself to become a better Trader?",
     subtitle: "Short answer.",
     required: true,
     placeholder: "The one thing you will change",
@@ -140,7 +118,7 @@ const questions: Question[] = [
   {
     id: "takeResponsibility",
     type: "select",
-    title: "15. If you are given the right knowledge, structure, and guidance — are you ready to take complete responsibility for your execution?",
+    title: "12. If you are given the right knowledge, structure, and guidance — are you ready to take complete responsibility for your execution?",
     required: true,
     options: YES_NO,
   },
@@ -149,14 +127,14 @@ const questions: Question[] = [
   {
     id: "sixMonthsFromNow",
     type: "textarea",
-    title: "16. Six months from now, what do you want to be able to say about yourself as a Trader?",
+    title: "13. Six months from now, what do you want to be able to say about yourself as a Trader?",
     subtitle: "Write it in one powerful sentence.",
     required: true,
     placeholder: "Six months from now, I am a trader who…",
   },
 ];
 
-type Step = "welcome" | "questions" | "rewards" | "complete";
+type Step = "welcome" | "questions" | "complete";
 
 const STORAGE = {
   step:  "cbrCurrentStep",
@@ -185,12 +163,17 @@ const readJson = async (res: Response) => {
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQ3EVCzu50svB52TKUW_pn3bqvFLFmFwgPfvQy3hsQzrwMdB8m7loVy2h9ZxvtW2QZfg/exec";
 
 const Index = () => {
-  const [currentStep, setCurrentStep] = useState<Step>(
-    (localStorage.getItem(STORAGE.step) as Step) || "welcome",
-  );
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(
-    parseInt(localStorage.getItem(STORAGE.index) || "0"),
-  );
+  // Saved progress may come from an older version of the form (more questions, a rewards
+  // step) — fall back to a step and question index that still exist.
+  const [currentStep, setCurrentStep] = useState<Step>(() => {
+    const saved = localStorage.getItem(STORAGE.step);
+    if (saved === "rewards") return "questions";
+    return saved === "questions" || saved === "complete" ? saved : "welcome";
+  });
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(() => {
+    const saved = parseInt(localStorage.getItem(STORAGE.index) || "0");
+    return Number.isFinite(saved) ? Math.min(Math.max(saved, 0), questions.length - 1) : 0;
+  });
   const [answers, setAnswers] = useState<Record<string, any>>(() => {
     try {
       return JSON.parse(localStorage.getItem(STORAGE.ans) || "{}");
@@ -232,20 +215,12 @@ const Index = () => {
       setDirection("left");
       setCurrentQuestionIndex(i => i + 1);
     } else {
-      // Last question → Rewards page (second-last page)
-      setDirection("left");
-      setCurrentStep("rewards");
+      // Last question → submit
+      handleSubmit();
     }
   };
 
   const handlePrevious = () => {
-    if (currentStep === "rewards") {
-      navigatedBackRef.current = true;
-      setDirection("right");
-      setCurrentStep("questions");
-      setCurrentQuestionIndex(questions.length - 1);
-      return;
-    }
     if (currentQuestionIndex > 0) {
       navigatedBackRef.current = true;
       setDirection("right");
@@ -279,11 +254,8 @@ const Index = () => {
         phone:                  answers.phone                  || "",
         occupation:             answers.occupation             || "",
         currentCourse:          answers.currentCourse          || "",
-        readyForJourney:        answers.readyForJourney        || "",
         tradingDuration:        answers.tradingDuration        || "",
         expectations:           answers.expectations           || "",
-        sessionPreference:      answers.sessionPreference      || "",
-        willAttendConsistently: answers.willAttendConsistently || "",
         keptJournal:            answers.keptJournal            || "",
         readyToBuild:           answers.readyToBuild           || "",
         seriousness:            answers.seriousness            || "",
@@ -341,9 +313,6 @@ const Index = () => {
     : false;
 
   if (currentStep === "welcome")  return <FormWelcome onStart={handleStart} />;
-  if (currentStep === "rewards")  return (
-    <FormRewards onSubmit={handleSubmit} onPrevious={handlePrevious} isSubmitting={loading} sections={SECTIONS} />
-  );
   if (currentStep === "complete") return <FormComplete onRegisterAnother={handleRegisterAnother} sections={SECTIONS} />;
 
   return (

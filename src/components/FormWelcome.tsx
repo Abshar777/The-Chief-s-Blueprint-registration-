@@ -58,22 +58,15 @@ export function FormWelcome({ onStart }: FormWelcomeProps) {
             Mastering the Markets
           </p>
 
-          {/* Pills */}
-          <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-5 form-fade-in">
-            <span className="px-3 py-1.5 rounded-lg bg-red-700/90 text-white text-xs font-bold tracking-wide">
-              6 Months&nbsp;|&nbsp;6 Phases&nbsp;|&nbsp;One Journey
-            </span>
-            <span className="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-white text-xs font-bold tracking-wide">
-              🗓 Starts 16th Sep · Wednesday
-            </span>
-          </div>
-
           <p className="text-white/70 text-sm sm:text-base mb-2 leading-relaxed">
-            A 6-month trading journey with <span className="text-white font-bold">Chief Mentor Raghav Selvaraj</span>,
-            Chief Technical Analyst.
+            Step into an exclusive trading ecosystem where you experience{" "}
+            <span className="text-white font-bold">LIVE MARKETS</span>, gain real-time insights and evolve under
+            the direct mentorship of{" "}
+            <span className="text-white font-bold">Mr. Raghav Selvaraj – Chief Mentor, Delta</span>.
           </p>
           <p className="text-white/50 text-xs sm:text-sm mb-7 leading-relaxed">
-            Live market analysis · Learn beyond the curriculum · Discover new strategies · WD Gann concepts
+            Unlock the deeper dimensions of ICT Concepts and W.D. Gann Methodologies through advanced
+            masterclasses, practical market applications and specialised learning experiences.
           </p>
 
           {/* CTA */}
@@ -96,7 +89,7 @@ export function FormWelcome({ onStart }: FormWelcomeProps) {
           <div className="mt-8 flex flex-wrap justify-center md:justify-start gap-5 text-xs text-white/40 form-fade-in">
             {[
               ["⏱", "~5 minutes"],
-              ["📋", "16 questions"],
+              ["📋", "13 questions"],
               ["🔒", "Secure & private"],
             ].map(([icon, label]) => (
               <span key={label} className="flex items-center gap-1.5">{icon} {label}</span>

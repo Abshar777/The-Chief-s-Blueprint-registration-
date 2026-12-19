@@ -796,7 +796,7 @@ export function FormQuestionWithValidation({
                 )}>
                 {isLast && isSubmitting
                   ? <><Loader2 className="w-4 h-4 animate-spin" />Submitting…</>
-                  : <>{isLast ? "Continue" : "Next"}<ChevronRight className="w-4 h-4" /></>
+                  : <>{isLast ? "Submit Registration" : "Next"}<ChevronRight className="w-4 h-4" /></>
                 }
               </motion.button>
             </div>
